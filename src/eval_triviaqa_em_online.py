@@ -52,8 +52,7 @@ def cut_and_normalize_strs(s):
     return s
 
 def cut_and_normalize_strs2(s):
-    s = s.split('\n')[-1]
-    return s.strip().lower()
+    return s.rstrip().rsplit('\n', 1)[-1].strip().lower()
 
 @torch.inference_mode()
 def eval(val_file, model_path, data_args, model_args, training_args):
